@@ -1,0 +1,31 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "user-db",
+      "Group": "Blog Microservices",
+      "Host": "user-db",
+      "Port": 5432,
+      "MaintenanceDB": "user_db",
+      "Username": "postgres",
+      "SSLMode": "prefer"
+    },
+    "2": {
+      "Name": "post-db",
+      "Group": "Blog Microservices",
+      "Host": "post-db",
+      "Port": 5432,
+      "MaintenanceDB": "post_db",
+      "Username": "postgres",
+      "SSLMode": "prefer"
+    },
+    "3": {
+      "Name": "comment-db",
+      "Group": "Blog Microservices",
+      "Host": "comment-db",
+      "Port": 5432,
+      "MaintenanceDB": "comment_db",
+      "Username": "postgres",
+      "SSLMode": "prefer"
+    }
+  }
+}
