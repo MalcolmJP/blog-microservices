@@ -959,7 +959,6 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// Async events need a moment to be processed",
                   "setTimeout(function () {}, 2000);"
                 ]
               }
@@ -1037,7 +1036,6 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// Async events need a moment to be processed",
                   "setTimeout(function () {}, 2000);"
                 ]
               }
@@ -1119,7 +1117,6 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// Async events need a moment to be processed",
                   "setTimeout(function () {}, 2000);"
                 ]
               }
@@ -1152,7 +1149,6 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// Async events need a moment to be processed",
                   "setTimeout(function () {}, 2000);"
                 ]
               }
