@@ -7,11 +7,6 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
-/**
- * Data sent to / returned by the Comment API.
- * Input:  text, postId, userId
- * Output: all fields (status is set by moderation)
- */
 public record CommentDTO(
         Long id,
 

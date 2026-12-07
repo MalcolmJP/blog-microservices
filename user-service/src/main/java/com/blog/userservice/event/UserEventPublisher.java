@@ -9,11 +9,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
-/**
- * Sends events to RabbitMQ. If called inside a database transaction, the event is
- * only sent after the transaction commits, so other services never react to a
- * change that was rolled back.
- */
 @Component
 public class UserEventPublisher {
 

@@ -10,10 +10,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * A registered user of the blog. "user" is a reserved word in H2/PostgreSQL,
- * so the table is called "users".
- */
 @Entity
 @Table(name = "users")
 public class User {

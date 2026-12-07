@@ -9,9 +9,6 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
-/**
- * Synchronous REST client for the User Service.
- */
 @Component
 public class UserClient {
 
@@ -25,7 +22,6 @@ public class UserClient {
         this.restClient = builder.baseUrl(userServiceUrl).requestFactory(requestFactory).build();
     }
 
-    /** Calls GET /users/{id}. Throws 404 if the user does not exist, 503 if the service is down. */
     public void verifyUserExists(Long userId) {
         try {
             restClient.get()

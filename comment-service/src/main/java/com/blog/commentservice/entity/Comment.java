@@ -12,10 +12,6 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
 
-/**
- * A comment on a post. Posts and users live in other services (and other databases),
- * so they are stored as plain ids (postId, userId).
- */
 @Entity
 @Table(name = "comments")
 public class Comment {

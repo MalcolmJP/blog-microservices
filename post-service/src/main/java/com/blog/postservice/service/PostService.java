@@ -19,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-
 @Service
 public class PostService {
 
@@ -63,7 +62,6 @@ public class PostService {
                 .stream().map(this::toDTO).toList();
     }
 
-
     public PostDetailsDTO getPostDetails(Long id) {
         Post post = findPost(id);
 
@@ -101,8 +99,6 @@ public class PostService {
         postRepository.delete(post);
         eventPublisher.publishPostDeleted(post.getId(), post.getAuthorId());
     }
-
-    // ---------------- Called by PostEventListener (asynchronous) ----------------
 
     @Transactional
     public void deletePostsByAuthor(Long authorId) {

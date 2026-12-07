@@ -11,11 +11,6 @@ import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Comment Service messaging:
- *  - publishes:  comment.created, comment.deleted
- *  - listens to: user.deleted, post.deleted
- */
 @Configuration
 public class RabbitMQConfig {
 
@@ -54,7 +49,6 @@ public class RabbitMQConfig {
         return BindingBuilder.bind(postDeletedQueue()).to(blogExchange()).with(POST_DELETED_KEY);
     }
 
-    /** Events are sent as JSON. Each service maps the JSON to its own event class. */
     @Bean
     public MessageConverter jsonMessageConverter() {
         DefaultJackson2JavaTypeMapper typeMapper = new DefaultJackson2JavaTypeMapper();

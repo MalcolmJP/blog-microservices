@@ -10,7 +10,6 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
-
 @Component
 public class UserClient {
 
@@ -24,7 +23,6 @@ public class UserClient {
         this.restClient = builder.baseUrl(userServiceUrl).requestFactory(requestFactory).build();
     }
 
-    /** GET /users/{id} on the User Service. Throws 404 if the user does not exist. */
     public UserDTO getUserById(Long userId) {
         try {
             return restClient.get()

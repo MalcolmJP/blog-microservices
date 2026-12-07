@@ -6,10 +6,6 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
-/**
- * Data sent to / returned by the User API.
- * id and createdAt are filled in by the server (ignored on input).
- */
 public record UserDTO(
         Long id,
 

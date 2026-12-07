@@ -8,10 +8,6 @@ import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * All services share one topic exchange: "blog.exchange".
- * The User Service only publishes the "user.deleted" event.
- */
 @Configuration
 public class RabbitMQConfig {
 
@@ -23,7 +19,6 @@ public class RabbitMQConfig {
         return new TopicExchange(EXCHANGE);
     }
 
-    /** Events are sent as JSON. Receivers map the JSON to their own event class. */
     @Bean
     public MessageConverter jsonMessageConverter() {
         DefaultJackson2JavaTypeMapper typeMapper = new DefaultJackson2JavaTypeMapper();

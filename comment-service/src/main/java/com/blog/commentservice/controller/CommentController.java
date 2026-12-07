@@ -26,37 +26,31 @@ public class CommentController {
         this.commentService = commentService;
     }
 
-    /** POST /comments - add a comment (user and post validated via UserService and PostService) */
     @PostMapping
     public ResponseEntity<CommentDTO> addComment(@Valid @RequestBody CommentDTO commentDTO) {
         return ResponseEntity.status(HttpStatus.CREATED).body(commentService.addComment(commentDTO));
     }
 
-    /** GET /comments/{postId} - visible comments of a post */
     @GetMapping("/{postId}")
     public ResponseEntity<List<CommentDTO>> getCommentsByPost(@PathVariable Long postId) {
         return ResponseEntity.ok(commentService.getCommentsByPost(postId));
     }
 
-    /** GET /comments/flagged - moderation queue */
     @GetMapping("/flagged")
     public ResponseEntity<List<CommentDTO>> getFlaggedComments() {
         return ResponseEntity.ok(commentService.getFlaggedComments());
     }
 
-    /** PUT /comments/{id}/approve - moderator approves a comment */
     @PutMapping("/{id}/approve")
     public ResponseEntity<CommentDTO> approveComment(@PathVariable Long id) {
         return ResponseEntity.ok(commentService.approveComment(id));
     }
 
-    /** PUT /comments/{id}/reject - moderator hides a comment */
     @PutMapping("/{id}/reject")
     public ResponseEntity<CommentDTO> rejectComment(@PathVariable Long id) {
         return ResponseEntity.ok(commentService.rejectComment(id));
     }
 
-    /** DELETE /comments/{id} - delete a comment (publishes "comment.deleted") */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteComment(@PathVariable Long id) {
         commentService.deleteComment(id);

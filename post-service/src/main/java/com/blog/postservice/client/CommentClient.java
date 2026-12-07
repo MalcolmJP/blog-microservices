@@ -11,7 +11,6 @@ import org.springframework.web.client.RestClientException;
 
 import java.util.List;
 
-
 @Component
 public class CommentClient {
 

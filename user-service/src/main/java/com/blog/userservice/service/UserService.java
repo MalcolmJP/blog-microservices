@@ -11,10 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-/**
- * Business logic for users. Other services call GET /users/{id} to validate users,
- * and are told about deleted users through the "user.deleted" event.
- */
 @Service
 @Transactional(readOnly = true)
 public class UserService {
@@ -70,10 +66,6 @@ public class UserService {
         return toDTO(userRepository.save(user));
     }
 
-    /**
-     * Deletes the user and publishes "user.deleted".
-     * PostService then deletes the user's posts and CommentService deletes the user's comments.
-     */
     @Transactional
     public void deleteUser(Long id) {
         User user = findUser(id);

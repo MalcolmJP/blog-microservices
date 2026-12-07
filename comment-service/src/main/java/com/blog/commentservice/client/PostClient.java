@@ -9,9 +9,6 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
-/**
- * Synchronous REST client for the Post Service.
- */
 @Component
 public class PostClient {
 
@@ -25,7 +22,6 @@ public class PostClient {
         this.restClient = builder.baseUrl(postServiceUrl).requestFactory(requestFactory).build();
     }
 
-    /** Calls GET /posts/{id}. Throws 404 if the post does not exist, 503 if the service is down. */
     public void verifyPostExists(Long postId) {
         try {
             restClient.get()

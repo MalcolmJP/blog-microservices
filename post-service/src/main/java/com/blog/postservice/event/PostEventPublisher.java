@@ -9,9 +9,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
-/**
- * Sends events to RabbitMQ, only after the database transaction has committed.
- */
 @Component
 public class PostEventPublisher {
 
